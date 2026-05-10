@@ -1,0 +1,83 @@
+---
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Editorial Developer Portfolio',
+	description = 'An editorial-style developer portfolio built with Astro.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Syne:wght@400;500;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--bg: #f5f2ec;
+		--bg-soft: #fbf9f4;
+		--panel: #f0ece4;
+		--ink: #0c1220;
+		--ink-muted: rgba(12, 18, 32, 0.68);
+		--line: rgba(12, 18, 32, 0.16);
+		--line-strong: rgba(12, 18, 32, 0.32);
+		--accent: #e8a930;
+		--white: #fffdf9;
+		--max-width: 1440px;
+		--page-pad: clamp(1.5rem, 3vw, 4rem);
+		--section-gap: clamp(5rem, 10vw, 10rem);
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		margin: 0;
+		min-width: 320px;
+		background: var(--bg);
+		color: var(--ink);
+		font-family: 'Syne', sans-serif;
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	img {
+		display: block;
+		max-width: 100%;
+	}
+
+	::selection {
+		background: var(--accent);
+		color: var(--ink);
+	}
+}</style>

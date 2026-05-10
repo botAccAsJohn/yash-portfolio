@@ -1,0 +1,651 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const metrics = [
+	{ value: '8+', label: 'Live client builds' },
+	{ value: '300+', label: 'Products managed' },
+	{ value: 'Shopify, WordPress, React', label: 'Core stack' },
+];
+
+const projects = [
+	{
+		index: '01',
+		name: 'Beardo',
+		url: 'https://beardo.in/',
+		tech: 'Shopify',
+		summary: 'Shopify-based eCommerce store.',
+		work: 'Currently working on site optimization and SEO improvement.',
+		status: 'Optimization',
+	},
+	{
+		index: '02',
+		name: 'Hype Distributions',
+		url: 'https://hypedistributions.com/',
+		tech: 'WordPress + WooCommerce',
+		summary: 'WooCommerce eCommerce store managed single-handedly.',
+		work: 'Handled the full site with 300+ products across content, store operations, and updates.',
+		status: 'Managed end-to-end',
+	},
+	{
+		index: '03',
+		name: 'Hype Headless Web',
+		url: 'https://hype-next-js-web.vercel.app/',
+		tech: 'Next.js + Headless WordPress',
+		summary: 'Headless WordPress front end connected to Next.js.',
+		work: 'Project under development with design refinement and optimization in progress.',
+		status: 'In development',
+	},
+	{
+		index: '04',
+		name: 'Nowly',
+		url: 'https://nowly.ca/',
+		tech: 'WordPress + Oxygen Builder',
+		summary: 'Content-led WordPress website built with Oxygen Builder.',
+		work: 'Managing content and updating design across the site.',
+		status: 'Active maintenance',
+	},
+	{
+		index: '05',
+		name: "Teacher's Life",
+		url: 'https://teacherslife.com/',
+		tech: 'WordPress',
+		summary: 'Editorial-style WordPress website.',
+		work: 'Managing content and handling ongoing design updates.',
+		status: 'Content and design',
+	},
+	{
+		index: '06',
+		name: 'Black Swan Alchemy',
+		url: 'https://blackswanalchemy.shop/',
+		tech: 'Shopify',
+		summary: 'Shopify-based eCommerce store.',
+		work: 'Worked collaboratively in a team on development and store setup.',
+		status: 'Team delivery',
+	},
+	{
+		index: '07',
+		name: 'Aranya Luxe Safaris',
+		url: 'https://aranyaluxesafaris.com',
+		tech: 'Custom WordPress theme',
+		summary: 'Luxury travel website with a custom WordPress theme.',
+		work: 'Project currently under development, and all content on the current build is for demo purposes.',
+		status: 'Under development',
+	},
+	{
+		index: '08',
+		name: 'BhaKta Kavi Narsinh Mehta Government Arts College, Keshod',
+		url: 'https://www.bcakeshod.com/',
+		tech: 'React',
+		summary: 'College website for Shree Patel Vidya Mandir Science College, Keshod.',
+		work: 'Built with React as an institutional web presence with a cleaner modern interface.',
+		status: 'React build',
+	},
+];
+---
+
+<Layout
+	title="Developer Portfolio"
+	description="Clean editorial developer portfolio built with Astro."
+>
+	<div class="page-shell">
+		<header class="topbar">
+			<div class="topbar__inner">
+				<a class="brand" href="#hero">Alex Rivera</a>
+				<nav class="nav" aria-label="Primary">
+					<a href="#work">Projects</a>
+					<a href="#about">About</a>
+					<a href="#process">Process</a>
+					<a href="#contact">Contact</a>
+				</nav>
+			</div>
+		</header>
+
+		<main>
+			<section class="hero" id="hero">
+				<div class="container hero__grid">
+					<div class="hero__content">
+						<p class="section-label">Developer Portfolio</p>
+						<h1>Building practical websites that stay fast, clear, and usable.</h1>
+						<p class="hero__lede">
+							I work across Shopify, WordPress, WooCommerce, Next.js, and React, focusing on
+							real business sites that need clean execution, ongoing improvement, and reliable
+							day-to-day management.
+						</p>
+						<div class="hero__actions">
+							<a class="button button--primary" href="#work">View Projects</a>
+							<a class="button button--secondary" href="#contact">Get In Touch</a>
+						</div>
+					</div>
+
+					<div class="hero__panel" aria-hidden="true">
+						<div class="hero__panel-frame">
+							<div class="hero__panel-card">
+								<span>Focus</span>
+								<strong>eCommerce, content systems, and performance work.</strong>
+							</div>
+							<div class="hero__panel-note">Available for builds, optimization, and maintenance.</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="intro" id="about">
+				<div class="container intro__grid">
+					<div class="intro__copy">
+						<p class="section-label">About</p>
+						<h2>Clear systems over flashy noise.</h2>
+						<p>
+							My work is centered on production websites that need more than a pretty mockup.
+							I help teams launch, manage, optimize, and improve stores and content platforms
+							without making the interface feel overloaded or fragile.
+						</p>
+					</div>
+
+					<div class="metrics">
+						{metrics.map((metric) => (
+							<article class="metric">
+								<strong>{metric.value}</strong>
+								<span>{metric.label}</span>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="work" id="work">
+				<div class="container">
+					<div class="section-heading">
+						<div>
+							<p class="section-label">Projects I Have Done</p>
+							<h2>Real client work across commerce, content, and custom front ends.</h2>
+						</div>
+						<p class="section-caption">Selected live and in-progress projects</p>
+					</div>
+
+					<div class="projects-grid">
+						{projects.map((project) => (
+							<article class="project-card">
+								<div class="project-card__top">
+									<span class="project-card__index">{project.index}</span>
+									<span class="pill">{project.tech}</span>
+								</div>
+								<h3>{project.name}</h3>
+								<p class="project-card__summary">{project.summary}</p>
+								<p class="project-card__work">{project.work}</p>
+								<div class="project-card__footer">
+									<span class="project-card__status">{project.status}</span>
+									<a href={project.url} target="_blank" rel="noreferrer">Visit Site</a>
+								</div>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="process" id="process">
+				<div class="container">
+					<div class="section-heading section-heading--simple">
+						<div>
+							<p class="section-label">Process</p>
+							<h2>How I usually approach ongoing web work.</h2>
+						</div>
+					</div>
+
+					<div class="process-grid">
+						<article>
+							<span>01</span>
+							<h3>Review what exists</h3>
+							<p>
+								I start by checking design consistency, site structure, performance issues,
+								and where content or store workflows are slowing things down.
+							</p>
+						</article>
+						<article>
+							<span>02</span>
+							<h3>Improve what matters</h3>
+							<p>
+								The focus stays on clear layouts, maintainable components, faster pages, and
+								practical updates that support the business instead of just decorating it.
+							</p>
+						</article>
+						<article>
+							<span>03</span>
+							<h3>Keep it manageable</h3>
+							<p>
+								Whether it is a product catalog, content website, or React front end, the
+								final result should stay easy to update and stable over time.
+							</p>
+						</article>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer" id="contact">
+			<div class="container footer__inner">
+				<div>
+					<p class="section-label">Contact</p>
+					<h2>Open to store builds, site optimization, and long-term website support.</h2>
+				</div>
+				<div class="footer__meta">
+					<a href="mailto:alex@rivera.dev">alex@rivera.dev</a>
+					<a href="#work">Projects</a>
+					<a href="#about">About</a>
+				</div>
+			</div>
+		</footer>
+	</div>
+</Layout>
+
+<style>
+	.page-shell {
+		background: var(--bg);
+	}
+
+	.container {
+		width: min(calc(100% - (var(--page-pad) * 2)), var(--max-width));
+		margin: 0 auto;
+	}
+
+	.topbar {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		background: color-mix(in srgb, var(--bg) 92%, white 8%);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.topbar__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding: 1rem 0;
+	}
+
+	.brand,
+	.nav a,
+	.section-label,
+	.section-caption,
+	.metric span,
+	.project-card__index,
+	.project-card__status,
+	.process-grid span,
+	.footer__meta a,
+	.button {
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	.brand {
+		font-weight: 800;
+	}
+
+	.nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.2rem;
+	}
+
+	.nav a {
+		color: var(--ink-muted);
+	}
+
+	.nav a:hover,
+	.project-card__footer a:hover,
+	.footer__meta a:hover {
+		color: var(--accent);
+	}
+
+	.hero,
+	.intro,
+	.work,
+	.process {
+		padding: var(--section-gap) 0;
+	}
+
+	.hero {
+		padding-top: 4rem;
+	}
+
+	.hero__grid,
+	.intro__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+		gap: clamp(2rem, 4vw, 4.5rem);
+		align-items: center;
+	}
+
+	.section-label {
+		margin: 0 0 1rem;
+		color: var(--accent);
+	}
+
+	h1,
+	h2,
+	h3 {
+		margin: 0;
+		font-family: 'Playfair Display', serif;
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		color: var(--ink);
+	}
+
+	h1 {
+		max-width: 9ch;
+		font-size: clamp(3.6rem, 9vw, 6.8rem);
+		line-height: 0.95;
+	}
+
+	h2 {
+		max-width: 12ch;
+		font-size: clamp(2.3rem, 5vw, 4.4rem);
+		line-height: 0.98;
+	}
+
+	.hero__lede,
+	.intro__copy p,
+	.process-grid p,
+	.project-card__summary,
+	.project-card__work {
+		font-size: 1rem;
+		line-height: 1.8;
+		color: var(--ink-muted);
+	}
+
+	.hero__lede {
+		max-width: 42rem;
+		margin: 1.5rem 0 0;
+		padding-left: 1rem;
+		border-left: 2px solid var(--accent);
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		margin-top: 2rem;
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 3.25rem;
+		padding: 0 1.5rem;
+		border: 1px solid var(--ink);
+	}
+
+	.button--primary {
+		background: var(--ink);
+		color: var(--white);
+	}
+
+	.button--primary:hover {
+		background: var(--accent);
+		border-color: var(--accent);
+		color: var(--ink);
+	}
+
+	.button--secondary {
+		background: transparent;
+		color: var(--ink);
+	}
+
+	.button--secondary:hover {
+		background: var(--white);
+	}
+
+	.hero__panel-frame {
+		border: 1px solid var(--ink);
+		padding: 1.5rem;
+		background: var(--white);
+	}
+
+	.hero__panel-card {
+		border: 1px solid var(--line);
+		padding: 1.5rem;
+		background: var(--bg-soft);
+	}
+
+	.hero__panel-card span,
+	.project-card__status {
+		display: block;
+		margin-bottom: 0.75rem;
+		color: var(--accent);
+	}
+
+	.hero__panel-card strong {
+		display: block;
+		max-width: 14ch;
+		font-family: 'Playfair Display', serif;
+		font-size: clamp(1.8rem, 4vw, 3rem);
+		line-height: 1;
+	}
+
+	.hero__panel-note {
+		margin-top: 1rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--line);
+		color: var(--ink-muted);
+		line-height: 1.7;
+	}
+
+	.intro {
+		border-top: 1px solid var(--line);
+	}
+
+	.metrics {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.metric {
+		padding: 1.4rem;
+		border: 1px solid var(--line);
+		background: var(--white);
+	}
+
+	.metric strong {
+		display: block;
+		margin-bottom: 0.5rem;
+		font-family: 'Playfair Display', serif;
+		font-size: clamp(1.4rem, 3vw, 2.2rem);
+		line-height: 1.1;
+	}
+
+	.metric span {
+		color: var(--ink-muted);
+	}
+
+	.work {
+		background: var(--bg-soft);
+		border-top: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.section-heading {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 2rem;
+		padding-bottom: 1.5rem;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.section-caption {
+		margin: 0;
+		color: var(--ink-muted);
+	}
+
+	.projects-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+		padding-top: 2rem;
+	}
+
+	.project-card {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		min-height: 100%;
+		padding: 1.5rem;
+		border: 1px solid var(--line);
+		background: var(--white);
+	}
+
+	.project-card__top,
+	.project-card__footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.project-card__index {
+		color: var(--ink-muted);
+	}
+
+	.pill {
+		padding: 0.45rem 0.8rem;
+		border: 1px solid var(--line-strong);
+		border-radius: 999px;
+		font-size: 0.68rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.project-card h3 {
+		max-width: 12ch;
+		font-size: clamp(1.9rem, 3.3vw, 3rem);
+		line-height: 0.98;
+	}
+
+	.project-card__summary,
+	.project-card__work {
+		margin: 0;
+	}
+
+	.project-card__work {
+		padding-top: 1rem;
+		border-top: 1px solid var(--line);
+	}
+
+	.project-card__footer {
+		margin-top: auto;
+		padding-top: 1rem;
+		border-top: 1px solid var(--line);
+	}
+
+	.project-card__footer a {
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.process-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+		padding-top: 2rem;
+	}
+
+	.process-grid article {
+		padding: 1.5rem;
+		border: 1px solid var(--line);
+		background: var(--white);
+	}
+
+	.process-grid span {
+		display: inline-block;
+		margin-bottom: 1rem;
+		color: var(--accent);
+	}
+
+	.process-grid h3 {
+		margin-bottom: 0.75rem;
+		font-size: clamp(1.7rem, 3vw, 2.4rem);
+		line-height: 1;
+	}
+
+	.footer {
+		padding: 3rem 0;
+		background: var(--ink);
+		color: var(--white);
+	}
+
+	.footer h2,
+	.footer .section-label {
+		color: var(--white);
+	}
+
+	.footer__inner {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 2rem;
+	}
+
+	.footer__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.25rem;
+	}
+
+	.footer__meta a {
+		color: rgba(255, 253, 249, 0.78);
+	}
+
+	@media (max-width: 1100px) {
+		.projects-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 960px) {
+		.hero__grid,
+		.intro__grid,
+		.process-grid,
+		.footer__inner {
+			grid-template-columns: 1fr;
+			display: grid;
+		}
+
+		.metrics {
+			grid-template-columns: 1fr;
+		}
+
+		.section-heading,
+		.footer__inner {
+			align-items: start;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.topbar__inner,
+		.section-heading {
+			flex-direction: column;
+			align-items: start;
+		}
+
+		.hero,
+		.intro,
+		.work,
+		.process {
+			padding: 4rem 0;
+		}
+
+		h1 {
+			font-size: clamp(3rem, 14vw, 4.6rem);
+		}
+
+		.button {
+			width: 100%;
+		}
+	}
+</style>
